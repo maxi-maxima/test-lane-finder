@@ -38,7 +38,7 @@ npx github:maxi-maxima/test-lane-finder scan origin/main --out reports/test-lane
 - files in the repository
 - `package.json` scripts
 - common Python tool hints in `pyproject.toml`
-- changed files from `git diff --name-only <base>...HEAD`
+- changed files committed since `<base>`, plus tracked worktree and untracked files
 
 ## Plan From Explicit Files
 

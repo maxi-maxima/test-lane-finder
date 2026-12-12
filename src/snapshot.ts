@@ -25,11 +25,13 @@ export async function readSnapshot(cwd: string): Promise<RepositorySnapshot> {
 }
 
 export async function changedFilesFromGit(base: string, cwd: string): Promise<string[]> {
-  const { stdout } = await execFileAsync("git", ["diff", "--name-only", `${base}...HEAD`], { cwd });
-  return stdout
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
+  const results = await Promise.all([
+    execFileAsync("git", ["diff", "--name-only", "-z", `${base}...HEAD`, "--"], { cwd }),
+    execFileAsync("git", ["diff", "--name-only", "-z", "HEAD", "--"], { cwd }),
+    execFileAsync("git", ["ls-files", "--others", "--exclude-standard", "-z", "--"], { cwd })
+  ]);
+  const files = results.flatMap(({ stdout }) => stdout.split("\0").filter(Boolean));
+  return [...new Set(files)].sort((a, b) => a.localeCompare(b));
 }
 
 export async function writePlan(plan: LanePlan, outDir: string): Promise<void> {

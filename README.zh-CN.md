@@ -38,7 +38,7 @@ npx github:maxi-maxima/test-lane-finder scan origin/main --out reports/test-lane
 - 仓库里的文件
 - `package.json` scripts
 - `pyproject.toml` 里的常见 Python 工具线索
-- `git diff --name-only <base>...HEAD` 得到的改动文件
+- 从 `<base>` 起已提交的改动，以及工作树中的 tracked 和未跟踪文件
 
 ## 从指定文件规划
 
